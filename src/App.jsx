@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Quotes from './Components/displayQuotes/displayQuotes.jsx'
 
 function App() {
   const [quotes, setQuotes] = useState([])
-  fetch("https://dummyjson.com/quotes")
-  .then(res => res.json())
-  .then(data => setQuotes(data.quotes))
+  useEffect(()=>{
+    fetch("https://dummyjson.com/quotes")
+    .then(res => res.json())
+    .then(data => setQuotes(data.quotes))
+  },[])
 
   return (
     <div className="app">
